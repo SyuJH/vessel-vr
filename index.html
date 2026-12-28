@@ -562,14 +562,15 @@ select {
   cursor: progress;
 }
 #plan {
-  /* 右上角、Matterport 縮圖的上方。縮圖固定在距頂 60px、距右 50px（電腦 225px 見方，手機約螢幕寬的 30%），
-     圖示下緣會疊到縮圖上段的空白黑底，但不能碰到縮圖中央的平面圖。 */
+  /* 左上角，電腦與手機的邊界相同，並與右上角的 Matterport 縮圖對稱：
+     縮圖距頂 60px、距右 50px，所以這裡距頂 60px、距左 50px，兩邊上緣切齊。
+     不放右上角：會擋到 Matterport 縮圖的關閉鈕。 */
   position: absolute;
-  top: 8px;
-  right: 50px;
+  top: 60px;
+  left: 50px;
   z-index: 4;
-  /* 依螢幕寬高縮放：手機約螢幕寬的 36%，電腦最大 260px */
-  width: clamp(115px, min(36vw, 40vh), 260px);
+  /* 依螢幕寬高縮放：手機約螢幕寬的 32%，電腦最大 260px */
+  width: clamp(105px, min(32vw, 40vh), 260px);
   padding: 4px;
   border: none;
   background: rgba(255, 255, 255, 0.94);
@@ -581,16 +582,22 @@ select {
   background: white;
 }
 #plan.big {
-  width: min(calc(100% - 24px), 1000px, calc((100vh - 220px) * 2.4));
+  width: min(calc(100% - 100px), 1000px, calc((100vh - 220px) * 2.4));
   cursor: zoom-out;
 }
 @media (max-width: 768px) {
-  /* 手機直放：Highlight 進度條在最上方，圖示放在它下面 */
-  #plan {
-    top: 36px;
-  }
   #plan.big {
-    right: 12px;
+    left: 12px;
+    width: calc(100% - 24px);
+  }
+}
+@media (max-height: 500px) {
+  /* 手機橫放：左側整塊是說明文字，改放在文字與縮圖之間的上緣 */
+  #plan:not(.big) {
+    top: 4px;
+    left: auto;
+    right: 240px;
+    width: 120px;
   }
 }
 #plan img,
@@ -689,7 +696,7 @@ for (let i = 0; i < 8; i++) {
     numbered(i) +
     '</b><label>區域名稱<input maxlength="36" value="區域 ' +
     numbered(i) +
-    '"></label><label class="link">Space 或 View 完整分享連結<input placeholder="https://my.matterport.com/show/?m=…" autocomplete="off" spellcheck="false"></label><label class="secs">導覽長度（秒）<input type="number" step="1" min="5" max="86400" value="90" disabled></label><details><summary>加入個別 Highlight 捷徑（選填）</summary><small>在審閱版停到該站，複製「連結到此位置」的完整網址。每行填入名稱、空格及網址。三區捷徑會列在同一排。</small><textarea rows="3" placeholder="舵輪 https://my.matterport.com/show/?m=…&amp;ss=…"></textarea></details><label class="stops">Highlight 數量<input type="number" step="1" min="0" max="500" value="0"><small>「只留控制列」模式用來對準進度條。0＝這一區全鎖。</small></label><div class="plan"><label>右上角圖片（選填，例如該區剖面圖）<input type="file" accept="image/*"></label><img alt="" hidden><button type="button" hidden>移除圖片</button></div>';
+    '"></label><label class="link">Space 或 View 完整分享連結<input placeholder="https://my.matterport.com/show/?m=…" autocomplete="off" spellcheck="false"></label><label class="secs">導覽長度（秒）<input type="number" step="1" min="5" max="86400" value="90" disabled></label><details><summary>加入個別 Highlight 捷徑（選填）</summary><small>在審閱版停到該站，複製「連結到此位置」的完整網址。每行填入名稱、空格及網址。三區捷徑會列在同一排。</small><textarea rows="3" placeholder="舵輪 https://my.matterport.com/show/?m=…&amp;ss=…"></textarea></details><label class="stops">Highlight 數量<input type="number" step="1" min="0" max="500" value="0"><small>「只留控制列」模式用來對準進度條。0＝這一區全鎖。</small></label><div class="plan"><label>左上角圖片（選填，例如該區剖面圖）<input type="file" accept="image/*"></label><img alt="" hidden><button type="button" hidden>移除圖片</button></div>';
   // 圖片整張轉成 data: 網址存進展示檔，展示檔才能維持單一檔案。
   const pick = part.querySelector('.plan input'),
     thumb = part.querySelector('.plan img'),
